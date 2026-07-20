@@ -2,122 +2,231 @@ const Wallet = require("../models/Wallet");
 const { getBillData } = require("../services/metricsService");
 const { createPaymentIntent } = require("../services/stripeService");
 
+
+// Start Payment Process
 const payBill = async (req, res) => {
+
     try {
 
-        const { userId, meterId, nationalID, meterNumber } = req.body;
+        const { userId, meterId } = req.body;
 
-        // Get bill data from Metrics Server
-        const bill = await getBillData(nationalID, meterNumber);
+
+        // Get last paid bill for this meter
+        const lastBill = await Wallet.findOne({
+            meterId,
+            status: "paid"
+        }).sort({
+            createdAt: -1
+        });
+
+
+
+        // Check payment cycle
+        if (lastBill && new Date() < lastBill.nextDueDate) {
+
+            return res.status(400).json({
+
+                success: false,
+
+                message: "Payment date has not arrived yet"
+
+            });
+
+        }
+
+
+
+        // Get consumption data from Metrics Server
+        const bill = await getBillData(meterId);
+
+
 
         // Calculate bill amount
-        const amount = bill.consumptionInMonth * bill.rate;
+        const amount =
+            bill.consumptionInMonth * bill.rate;
 
-        // Create Wallet record
-        const wallet = await Wallet.create({
-            userId,
-            meterId,
-            amount,
-            status: "pending"
-        });
+
 
         // Create Stripe PaymentIntent
-        const paymentIntent = await createPaymentIntent({
-            amount
-        });
+        const paymentIntent =
+            await createPaymentIntent({
+                amount
+            });
 
-        // Save Stripe PaymentIntent ID
-        wallet.paymentIntentId = paymentIntent.id;
-        await wallet.save();
+
 
         res.status(200).json({
+
             success: true,
+
             message: "Payment initialized successfully",
-            walletId: wallet._id,
+
             amount,
-            clientSecret: paymentIntent.client_secret
+
+            paymentIntentId: paymentIntent.id,
+
+            clientSecret: paymentIntent.client_secret,
+
+            userId,
+
+            meterId
+
         });
 
+
+
     } catch (error) {
+
 
         console.error(error);
 
+
         res.status(500).json({
+
             success: false,
+
             message: error.message
+
         });
 
     }
+
 };
 
+
+
+
+
+// Called after successful payment (better from Stripe webhook)
 const paymentSuccess = async (req, res) => {
 
+
     try {
 
-        const { walletId } = req.body;
 
-        const wallet = await Wallet.findById(walletId);
+        const {
+            userId,
+            meterId,
+            amount,
+            paymentIntentId
+        } = req.body;
 
-        if (!wallet) {
-            return res.status(404).json({
-                message: "Wallet not found"
-            });
-        }
 
-        wallet.status = "paid";
-        await wallet.save();
 
-        res.status(200).json({
-            success: true,
-            message: "Payment completed successfully"
+        const today = new Date();
+
+
+
+        // Create wallet after successful payment
+        const wallet = await Wallet.create({
+
+            userId,
+
+            meterId,
+
+            amount,
+
+            paymentIntentId,
+
+            status: "paid",
+
+
+            billingStartDate: today,
+
+
+            nextDueDate: new Date(
+                today.getTime() +
+                30 * 24 * 60 * 60 * 1000
+            )
+
         });
 
-    } catch (error) {
+
+
+        res.status(200).json({
+
+            success: true,
+
+            message: "Payment completed successfully",
+
+            wallet
+
+        });
+
+
+
+    } catch(error) {
+
+
+        console.error(error);
+
 
         res.status(500).json({
-            success: false,
-            message: error.message
+
+            success:false,
+
+            message:error.message
+
         });
 
     }
 
 };
 
-const paymentFailed = async (req, res) => {
+
+
+
+
+
+// Payment Failed
+const paymentFailed = async (req,res)=>{
+
 
     try {
 
-        const { walletId } = req.body;
 
-        const wallet = await Wallet.findById(walletId);
+        const {
+            paymentIntentId
+        } = req.body;
 
-        if (!wallet) {
-            return res.status(404).json({
-                message: "Wallet not found"
-            });
-        }
 
-        wallet.status = "failed";
-        await wallet.save();
 
         res.status(200).json({
-            success: true,
-            message: "Payment failed"
+
+            success:false,
+
+            message:"Payment failed",
+
+            paymentIntentId
+
         });
 
-    } catch (error) {
+
+
+    } catch(error){
+
 
         res.status(500).json({
-            success: false,
-            message: error.message
+
+            success:false,
+
+            message:error.message
+
         });
 
     }
 
 };
+
+
+
 
 module.exports = {
+
     payBill,
+
     paymentSuccess,
+
     paymentFailed
+
 };
