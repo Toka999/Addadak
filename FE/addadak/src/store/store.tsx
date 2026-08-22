@@ -2,6 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "./authSlice";
 import consumptionsReducer from "./consumptionSlice"
 import utilityReducer from "./utilitySlice"
+import languageReducer from "./languageSlice"
 
 
 const store = configureStore({
@@ -9,8 +10,7 @@ const store = configureStore({
     auth: authReducer,
     consumptions:consumptionsReducer,
     utility:utilityReducer,
-
-    
+    language: languageReducer,
   },
 });
 

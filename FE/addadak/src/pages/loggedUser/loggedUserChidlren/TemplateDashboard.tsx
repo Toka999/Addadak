@@ -8,9 +8,12 @@ import api from "../../../api/axios.tsx";
 import type { RootState, AppDispatch } from '../../../store/store.tsx';
 import { consumptions } from "../../../store/consumptionSlice.tsx";
 
+import { useTranslation } from "../../../hooks/useTranslation.ts";
+
 const Dashboard = () => {
     const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
+    const { t } = useTranslation();
     
     const { nid } = useSelector((state: RootState) => state.auth);
     const { utility } = useSelector((state: RootState) => state.utility);
@@ -95,7 +98,7 @@ const Dashboard = () => {
                 {chartData && chartData.length > 0 ? (
                     <Outlet />
                 ) : (
-                    <div className="text-gray-400 text-sm italic py-20">Loading data ...</div>
+                    <div className="text-gray-400 text-sm italic py-20">{t("loadingData")}</div>
                 )}
             </div>
             
