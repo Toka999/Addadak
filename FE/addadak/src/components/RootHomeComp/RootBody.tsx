@@ -6,29 +6,32 @@ import checkList from "../../assets/chechlistIcon.png"
 import chart from "../../assets/chartIcon.png"
 import credit from "../../assets/creditIcon.png"
 import { Link } from "react-router-dom";
+import { useTranslation } from "../../hooks/useTranslation";
 
 const RootBody=()=>{
+    const { t } = useTranslation();
+
     return (
         <section className="mt-12 md:mt-20 flex flex-col gap-10 md:gap-16 px-4 md:px-8 ">
 
             <div className="texts text-center flex flex-col gap-10">
-                <h1 className="text-5xl font-bold">Take Control of your Energy Costs.</h1>
-                <h5 className="text-xl">Monitor, analyze and optimize your electricity and gas consumption with intelligent insights.</h5>
+                <h1 className="text-5xl font-bold">{t("homeTitle")}</h1>
+                <h5 className="text-xl">{t("homeSubtitle")}</h5>
             </div>
 
             <div className="badges flex flex-wrap md:flex-row justify-center gap-8 md:gap-20">
                 <div className="elec flex flex-col items-center gap-5">
                     <ElectricityBadge></ElectricityBadge>
-                    <p>Electricity</p>
+                    <p>{t("electricity")}</p>
                 </div>
                 <div className="gas flex flex-col items-center gap-5">
                     <GasBadge></GasBadge>
-                    <p>Gas</p>
+                    <p>{t("gas")}</p>
                 </div>
 
                 <div className="water flex flex-col items-center gap-5">
                     <WaterBadge></WaterBadge>
-                    <p>Water</p>
+                    <p>{t("water")}</p>
                 </div>
             </div>
 
@@ -44,18 +47,18 @@ const RootBody=()=>{
                      hover:bg-my-white 
                      hover:text-black 
                      hover:cursor-pointer" >
-                    <Link to="/user/register">Get started - Register </Link> 
+                    <Link to="/user/register">{t("getStartedRegister")}</Link> 
                 </button>
 
             </div>
 
             <div className="cards flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-8 lg:gap-12 max-w-6xl mx-auto w-full">
-                <HomeCards children={<img src={checkList} width={100}></img>} title="Register & Login" desc="Create your account and access your personalized energy dashboard instantly"></HomeCards>
-                <HomeCards children={<img src={chart} width={100}></img>} title="Track Appliances" desc="Monitor individual appliance consumption and identify energy hogs in real-time" ></HomeCards>
-                <HomeCards children={<img src={credit} width={100}></img>} title="Manage Credit" desc="Top up and track your prepaid energy credit with smart duration estimates." ></HomeCards>
+                <HomeCards children={<img src={checkList} width={100}></img>} title={t("card1Title")} desc={t("card1Desc")}></HomeCards>
+                <HomeCards children={<img src={chart} width={100}></img>} title={t("card2Title")} desc={t("card2Desc")}></HomeCards>
+                <HomeCards children={<img src={credit} width={100}></img>} title={t("card3Title")} desc={t("card3Desc")}></HomeCards>
             </div>
 
         </section>
     );
 }
-export default RootBody;
+export default RootBody;

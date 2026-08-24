@@ -6,13 +6,22 @@ import axios from "axios";
 import { useEffect,useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Swal from 'sweetalert2';
+import { useTranslation } from "../../../hooks/useTranslation";
+
+interface MeterItem {
+    _id: {
+        meterNumber?: string;
+        meterType?: string;
+        address?: string;
+    };
+}
 
 const ElectricDashboard=()=>{
-
+    const { t } = useTranslation();
     const navigate=useNavigate();
 
     const {nid}=useAuth()!;
-    const[meters,setMeters]=useState([]);
+    const [meters,setMeters]=useState<MeterItem[]>([]);
     const [userTier,setUserTier]=useState(0);
     const [meterNo,setMeterNo]=useState("");
     const [chartData,setChartdata]=useState([]);
@@ -23,7 +32,6 @@ const ElectricDashboard=()=>{
          const fetchedMeters = userMeters.data.meters;
          setMeters(fetchedMeters); 
 
-        
         if (fetchedMeters && fetchedMeters.length > 0) {
             const firstMeterNumber = fetchedMeters[0]._id?.meterNumber;
             
@@ -76,11 +84,8 @@ const ElectricDashboard=()=>{
             console.log(userConsumtions);
             setChartdata(userConsumtions.data.consumptionTable);
             
-            
-            
             }catch(error:any)
             {
-                
                 const msg=error.response.data.message||error.response.data.msg;
                 console.log(msg);
                 if (msg ==="jwt expired"){
@@ -105,13 +110,9 @@ const ElectricDashboard=()=>{
          console.log(chartData)
     return(
         <div className="flex flex-col w-fill duration-300 transition-all min-w-0 justify-around  items-around pt-10 sm:flex-row">
-            
-        
-
-            
                 <div className="flex  flex-col w-fill min-w-0  items-center justify-start gap-18 ">
                    <div className="border border-secondary-purple rounded-2xl px-4 py-3 flex flex-col gap-6">
-                    <h1 className="text-secondary-purple text-2xl " > Owned Meters</h1>
+                    <h1 className="text-secondary-purple text-2xl " >{t("ownedMeters")}</h1>
                     <div className="grid grid-cols-2 md:grid-cols-4  gap-6  w-fill max-w-7xl  ">
                          
                         {meters && meters.length > 0 ? 
@@ -139,13 +140,13 @@ const ElectricDashboard=()=>{
                                             }`}
                                         >
                                             
-                                            <p className="font-bold text-base">{currentMeterType || " No type"}</p>
-                                            <p className="0 font-medium">{currentMeterNumber || "No Number"}</p>
-                                            <p className="text-sm ">{currentAddress || "No address"}</p>
+                                            <p className="font-bold text-base">{currentMeterType || t("noType")}</p>
+                                            <p className="0 font-medium">{currentMeterNumber || t("noNumber")}</p>
+                                            <p className="text-sm ">{currentAddress || t("noAddress")}</p>
                                         </button>
                                     );
                                 })
-                            ) : (<p className="text-gray-500 text-center">No Meters for this user  </p>)}
+                            ) : (<p className="text-gray-500 text-center">{t("noMetersFound")}</p>)}
 
                     </div>
                 </div>
@@ -155,7 +156,7 @@ const ElectricDashboard=()=>{
                     <ElectricityChartDashboard chartData={chartData} />
                 ) : 
                 (
-                    <div className="text-gray-400 text-sm italic py-20">Loading data ...</div>
+                    <div className="text-gray-400 text-sm italic py-20">{t("loadingData")}</div>
                 )}
                 
             </div>
@@ -165,6 +166,7 @@ const ElectricDashboard=()=>{
         </div>
     )
 }
+
 
 
 export default ElectricDashboard;

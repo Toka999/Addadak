@@ -20,11 +20,11 @@ import './App.css'
 import type { ReactElement } from 'react'
 import { Routes,Route } from 'react-router-dom'
 import NotFound from './pages/NotFound'
-
-
+import { useTranslation } from './hooks/useTranslation'
 
 
 function App() {
+  useTranslation();
 
 
   

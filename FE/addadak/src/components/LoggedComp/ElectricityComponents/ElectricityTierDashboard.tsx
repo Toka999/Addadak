@@ -1,5 +1,6 @@
 import axios from "axios";
 import { useState, useEffect } from "react";
+import { useTranslation } from "../../../hooks/useTranslation";
 
 interface Tier {
     tier: number;
@@ -11,6 +12,7 @@ interface props {
 }
 
 const ElectricityTierDashboard = ({ userTier }: props) => {
+    const { t } = useTranslation();
     const [allTiers, setAllTiers] = useState<Tier[]>([]);
 
     const viewAllTiers = async () => {
@@ -29,10 +31,9 @@ const ElectricityTierDashboard = ({ userTier }: props) => {
 
     return (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 border border-secondary-purple lg:grid-cols-1 gap-4 p-6 w-fill max-w-5xl flex flex-col  rounded-2xl gap-5"> 
-            <div><h1 className="text-secondary-purple text-2xl">Consumption tiers</h1></div>
+            <div><h1 className="text-secondary-purple text-2xl">{t("consumptionTiers")}</h1></div>
             
             {
-                
                 allTiers.map((ele: Tier, index: number) => {
                     const isSelected = ele.tier === userTier;
 
@@ -46,10 +47,10 @@ const ElectricityTierDashboard = ({ userTier }: props) => {
                                 }`
                             }
                         >
-                            <p className="text-lg"> <small> </small> Tier : {ele.tier} </p>
+                            <p className="text-lg"> {t("tier")} : {ele.tier} </p>
                             
                             <p className="text-base">
-                                <small> </small>Rate: <span className="font-bold">{ele.rate}</span> <small className="text-xs">EGP/kWh</small>
+                                {t("rate")}: <span className="font-bold">{ele.rate}</span> <small className="text-xs">{t("egpKwh")}</small>
                             </p> 
                         </div>
                     )
@@ -58,5 +59,6 @@ const ElectricityTierDashboard = ({ userTier }: props) => {
         </div>
     );
 };
+
 
 export default ElectricityTierDashboard;

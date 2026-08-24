@@ -2,8 +2,11 @@ import Logo from "../Badges/Logo";
 import { NavLink } from "react-router-dom";
 import LanguageToggle from "../shared/LanguageToggle";
 import RefreshButton from "../shared/RefreshButton";
+import { useTranslation } from "../../hooks/useTranslation";
 
 const RootHeader = () => {
+  const { t } = useTranslation();
+
   return (
     <header
       className="flex flex-row justify-between items-center
@@ -33,7 +36,7 @@ const RootHeader = () => {
           hover:cursor-pointer
           duration-300"
         >
-          <NavLink to="/user/login">Login</NavLink>
+          <NavLink to="/user/login">{t("login")}</NavLink>
         </button>
 
         <button
@@ -50,7 +53,7 @@ const RootHeader = () => {
           hover:cursor-pointer
           duration-300"
         >
-          <NavLink to="/user/register">Sign Up</NavLink>
+          <NavLink to="/user/register">{t("signUp")}</NavLink>
         </button>
       </div>
     </header>

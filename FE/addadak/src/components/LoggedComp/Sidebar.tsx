@@ -3,11 +3,10 @@ import { Link } from "react-router-dom";
 import Logo from "../Badges/Logo";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../Contexts/AuthContext";
-
-
+import { useTranslation, type TranslationKeys } from "../../hooks/useTranslation";
 
 const Sidebar=()=>{
-
+    const { t } = useTranslation();
     const navigate=useNavigate();
     const{Logout}=useAuth()!
 
@@ -18,14 +17,14 @@ const Sidebar=()=>{
 } 
     interface tabstemp{
         icon:ReactElement,
-        title:string,
+        titleKey: TranslationKeys,
         link:string
     }
     const tabs:Array<tabstemp>=[
-        {icon:<i className="fa-regular fa-circle-user"></i>, title:"Profile", link:"/logged/user/profile"},
-        {icon:<i className="fa-solid fa-chart-line"></i> ,title:"Dashboard", link:"/logged/user/dashboard/electricity"},
-        {icon:<i className="fa-solid fa-eye"></i>,title:"Forecast", link:"/logged/user/forecast"},
-        {icon:<i className="fa-regular fa-credit-card"></i>,title:"My wallet", link:"/logged/user/credit"}
+        {icon:<i className="fa-regular fa-circle-user"></i>, titleKey:"profile", link:"/logged/user/profile"},
+        {icon:<i className="fa-solid fa-chart-line"></i> ,titleKey:"dashboard", link:"/logged/user/dashboard/electricity"},
+        {icon:<i className="fa-solid fa-eye"></i>,titleKey:"forecast", link:"/logged/user/forecast"},
+        {icon:<i className="fa-regular fa-credit-card"></i>,titleKey:"myWallet", link:"/logged/user/credit"}
 
     ]
     return(
@@ -38,10 +37,10 @@ const Sidebar=()=>{
                 {
                     tabs.map((ele,index)=>{
                         return(
-                            <div key={index} className={`${ele.title} `}>
+                            <div key={index} className={`${ele.titleKey} `}>
                                 <Link to={ele.link} className="flex flex-row gap-5 hover:text-electric-cyan">
                                     <div>{ele.icon}</div>
-                                    <div>{ele.title}</div>
+                                    <div>{t(ele.titleKey)}</div>
                                 </Link>
                             </div>
 
@@ -54,7 +53,7 @@ const Sidebar=()=>{
             <div className="logout text-xl border-t border-white/20 mt-auto pb-4">
                 <button type="button" className="flex flex-row items-center  gap-5 pt-5 hover:text-electric-cyan" onClick={logout}>
                     <i className="fa-solid fa-arrow-right-from-bracket"></i>
-                    <div>Logout </div>
+                    <div>{t("logout")}</div>
                 </button>
 
             </div>
