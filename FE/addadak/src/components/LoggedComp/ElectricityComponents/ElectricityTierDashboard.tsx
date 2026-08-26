@@ -30,35 +30,39 @@ const ElectricityTierDashboard = ({ userTier }: props) => {
     }, []);
 
     return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 border border-secondary-purple lg:grid-cols-1 gap-4 p-6 w-fill max-w-5xl flex flex-col  rounded-2xl gap-5"> 
-            <div><h1 className="text-secondary-purple text-2xl">{t("consumptionTiers")}</h1></div>
-            
-            {
-                allTiers.map((ele: Tier, index: number) => {
+        <div className="border border-secondary-purple bg-my-white/20 p-4 sm:p-6 w-full flex flex-col rounded-2xl gap-4">
+            <div>
+                <h1 className="text-secondary-purple text-xl sm:text-2xl font-bold">{t("consumptionTiers")}</h1>
+            </div>
+
+            <div className="flex flex-col gap-3 w-full">
+                {allTiers.map((ele: Tier, index: number) => {
                     const isSelected = ele.tier === userTier;
 
                     return (
-                        <div 
-                            key={index} 
-                            className={`rounded-3xl gap-5 py-4 px-6 border shadow-md flex flex-row justify-between items-center text-center transition-all duration-300 w-75 h-20 hover:-translate-y-3
-                                ${isSelected 
-                                    ? 'bg-secondary-purple text-gas-yellow  scale-110 font-bold  ' 
-                                    : 'border-secondary-purple text-secondary-purple    bg-my-white/30'
-                                }`
-                            }
+                        <div
+                            key={index}
+                            className={`rounded-2xl py-3 px-4 sm:px-5 border shadow-sm flex flex-row justify-between items-center transition-all duration-300 w-full min-h-[4.25rem] hover:-translate-y-1 ${
+                                isSelected
+                                    ? 'bg-secondary-purple text-gas-yellow font-bold ring-2 ring-gas-yellow/50 shadow-md'
+                                    : 'border-secondary-purple text-secondary-purple bg-my-white/60 hover:bg-my-white'
+                            }`}
                         >
-                            <p className="text-lg"> {t("tier")} : {ele.tier} </p>
-                            
-                            <p className="text-base">
-                                {t("rate")}: <span className="font-bold">{ele.rate}</span> <small className="text-xs">{t("egpKwh")}</small>
-                            </p> 
+                            <p className="text-sm sm:text-base font-semibold">
+                                {t("tier")}: {ele.tier}
+                            </p>
+
+                            <p className="text-xs sm:text-sm font-medium flex items-center gap-1">
+                                <span>{t("rate")}:</span>
+                                <span className="font-bold text-sm sm:text-base">{ele.rate}</span>
+                                <small className="text-[10px] sm:text-xs opacity-90">{t("egpKwh")}</small>
+                            </p>
                         </div>
-                    )
-                })
-            }
+                    );
+                })}
+            </div>
         </div>
     );
 };
-
 
 export default ElectricityTierDashboard;

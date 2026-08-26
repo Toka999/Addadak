@@ -5,13 +5,18 @@
   --color-secondary-purple:#380D44 ;
   --color-warning:#EF4444 ;
   --color-gas-yellow:#ffa200 ;
-  --color-light-background:#E5E0D9 ;
+  --color-light-background:#CEC9C3 ;
   --color-blue:#3B82F6 ;
   --color-my-white:#FDF8FF;
 }
 
-body{
+html, body {
   background-color: var(--color-light-background);
+  overflow-x: hidden;
+  max-width: 100vw;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
 }
 
 bg{
