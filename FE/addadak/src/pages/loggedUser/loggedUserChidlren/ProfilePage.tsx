@@ -1,4 +1,4 @@
-
+/*
 import { useEffect, useState } from "react";
 import profile from "../../../assets/Profile.gif";
 import {useForm,} from 'react-hook-form'
@@ -297,5 +297,50 @@ const UserProfile=()=>{
         
     );
 }
+
+export default UserProfile;*/
+
+
+import constructionImg from "../../../assets/construction.png";
+
+const UserProfile = () => {
+    return (
+        <section className="flex flex-col items-center justify-center w-full min-h-[calc(100vh-140px)] p-6">
+            <div className="flex flex-col items-center max-w-lg w-full bg-white/70 backdrop-blur-md border border-secondary-purple/20 shadow-xl rounded-3xl p-8 sm:p-12 text-center transition-all duration-300">
+                
+                {/* Construction Image */}
+                <div className="w-48 sm:w-56 mb-6 drop-shadow-md">
+                    <img 
+                        src={constructionImg} 
+                        alt="Page Under Construction" 
+                        className="w-full h-auto object-contain select-none"
+                    />
+                </div>
+
+                {/* Status Badge */}
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-gas-yellow/20 text-gas-yellow border border-gas-yellow/40 mb-3">
+                    <i className="fa-solid fa-wrench text-xs"></i> Under Active Development
+                </span>
+
+                {/* Title */}
+                <h1 className="text-2xl sm:text-3xl font-bold text-secondary-purple mb-2">
+                    Profile Page Under Construction
+                </h1>
+
+                {/* Recruiter-friendly Message */}
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-6">
+                    We are currently revamping the user profile & security architecture (integrating centralized API gateway auth & enhanced session management). 
+                    This section will be available soon!
+                </p>
+
+                {/* Indicator / Progress hint */}
+                <div className="flex items-center gap-2 text-xs font-medium text-gray-400">
+                    <i className="fa-solid fa-clock-rotate-left"></i>
+                    <span>Expected release with the next deployment</span>
+                </div>
+            </div>
+        </section>
+    );
+};
 
 export default UserProfile;

@@ -1,17 +1,22 @@
-import RootHome from './pages/rootHome/RootHome'
-import Register from './pages/rootHome/rootHomeChildren/RegisterPage'
-import Login from './pages/rootHome/rootHomeChildren/LoginPage'
-import RootBody from './components/RootHomeComp/RootBody'
-import UserProfile from './pages/loggedUser/loggedUserChidlren/ProfilePage'
-import LoggedRoot from './pages/loggedUser/LoggedUserRoot'
+import RootHome from './pages/rootHome/RootHome';
+import Register from './pages/rootHome/rootHomeChildren/RegisterPage';
+import Login from './pages/rootHome/rootHomeChildren/LoginPage';
+import RootBody from './components/RootHomeComp/RootBody';
+import UserProfile from './pages/loggedUser/loggedUserChidlren/ProfilePage';
+import LoggedRoot from './pages/loggedUser/LoggedUserRoot';
 import ChartDashboard from "./components/LoggedComp/ElectricityComponents/ChartDashboard";
-import TemplateDashboard from './pages/loggedUser/loggedUserChidlren/TemplateDashboard'
-import Forecast from './pages/loggedUser/loggedUserChidlren/Forecast'
-import Mycredit from './pages/loggedUser/loggedUserChidlren/Mycredit'
-import './App.css'
-import type { ReactElement } from 'react'
-import { Routes,Route } from 'react-router-dom'
-import NotFound from './pages/NotFound'
+import TemplateDashboard from './pages/loggedUser/loggedUserChidlren/TemplateDashboard';
+import Forecast from './pages/loggedUser/loggedUserChidlren/Forecast';
+import Mycredit from './pages/loggedUser/loggedUserChidlren/Mycredit';
+import AuthGuard from './components/shared/AuthGuard';
+import './App.css';
+import { useEffect, type ReactElement } from 'react';
+import { Routes,Route } from 'react-router-dom';
+import NotFound from './pages/NotFound';
+import { useDispatch } from 'react-redux';
+import type { AppDispatch } from './store/store';
+import api from './api/axios'
+import { logout, setAuthenticated } from './store/authSlice';
 
 
 
@@ -20,7 +25,18 @@ import NotFound from './pages/NotFound'
 function App() {
 
  
-  
+  const dispatch=useDispatch<AppDispatch>();
+  useEffect(()=>{
+  const checkSession=async ()=>{
+    try{
+      const res = await api.authApi.get("user/me", { withCredentials: true });
+      dispatch(setAuthenticated({ nid: res.data.User.nationalID, id: res.data.User._id, firstName: res.data.User.firstName }));
+    }catch {
+      dispatch(logout()); // sets guest
+    }
+  };
+  checkSession();
+  },[dispatch]);
   
   
 
@@ -67,7 +83,8 @@ function App() {
           }
           
         </Route>
-        <Route path="/logged" element={<LoggedRoot></LoggedRoot>}>
+        <Route element={<AuthGuard/>}>
+          <Route path="/logged" element={<LoggedRoot></LoggedRoot>}>
           {
             mainRoutings.map((ele:any,index:number)=>{ 
               if(ele.children)
@@ -88,7 +105,10 @@ function App() {
 
             })
           }
+          </Route>
         </Route>
+        <Route path="*" element={<NotFound></NotFound>}></Route>
+        
       </Routes>
     </div>
   )

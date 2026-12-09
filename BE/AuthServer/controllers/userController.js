@@ -43,7 +43,7 @@ const logUser=async(req,res,next)=>{
         }
             
 
-        const token=generateToken(userSaved._id,userSaved.phone,process.env.SECRET_KEY,"10m");
+        const token=generateToken(userSaved._id,userSaved.phone,process.env.SECRET_KEY,"1h");
         const userID=userSaved.nationalID
         return res.status(200).cookie("Authdata",token,{httpOnly:true, secure:true ,sameSite: 'none', maxAge:60*60*1000}).json({message:"logging succeeded", User:userSaved });
         
@@ -120,11 +120,36 @@ const userUpdate=async (req,res,next)=>{
     }
 }
 
+//bootstrap
+const userMe=async (req,res,next)=>{
+    try{
+        const uzer =await user.findById(req.user.id);
+        if (!uzer) return res.status(404).json({ message: "User is not found" });
+        return res.status(200).json({ message: "success", User: uzer });
+
+    }catch(error){
+        next(error);
+    }
+}
+
+//logout
+const logOutUser=async (req,res,next)=>{
+    try {
+    return res
+      .status(200)
+      .clearCookie("Authdata", { httpOnly: true, secure: true, sameSite: "none" })
+      .json({ message: "Logged out successfully" });
+  } catch (error) {
+    next(error);
+  }
+}
 module.exports={
     createUser,
     deleteUser,
     getUserById,
     getAllUsers,
     userUpdate,
-    logUser
+    logUser,
+    userMe,
+    logOutUser
 }

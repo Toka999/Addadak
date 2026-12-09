@@ -4,7 +4,7 @@ import { useDispatch } from "react-redux";
 import Logo from "../Badges/Logo";
 import { logout } from "../../store/authSlice";
 import type { AppDispatch } from "../../store/store";
-
+import api from "../../api/axios"
 interface SidebarProps {
     onClose?: () => void;
 }
@@ -19,9 +19,17 @@ const Sidebar = ({ onClose }: SidebarProps) => {
     const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
 
-    const handleLogout = () => {
-        dispatch(logout());
-        navigate("/user/login");
+    const handleLogout = async() => {
+        try{
+            await api.authApi.post("/user/logout", {}, { withCredentials: true })
+          
+        }catch(error){
+            console.error("Logout failed:", error);
+        }finally{
+            dispatch(logout());
+            navigate("/user/login");
+        }
+       
     };
 
     const tabs: TabItem[] = [
