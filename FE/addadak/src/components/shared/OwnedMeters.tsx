@@ -27,6 +27,21 @@ const OwnedMeters = ({ meters, getUserTier, getUserReadings }: Props) => {
   const dispatch = useDispatch<AppDispatch>();
   const { meterNumber } = useSelector((state: RootState) => state.meter);
 
+  const getMeterTypeLabel = (value?: string) => {
+    switch ((value ?? "").trim().toLowerCase()) {
+      case "smart meter":
+        return t("meterTypes.smartMeter");
+      case "smart card":
+        return t("meterTypes.smartCard");
+      case "card":
+        return t("meterTypes.card");
+      case "bill":
+        return t("meterTypes.bill");
+      default:
+        return value || t("meters.noType");
+    }
+  };
+
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -127,7 +142,7 @@ const OwnedMeters = ({ meters, getUserTier, getUserReadings }: Props) => {
                 }`}
               >
                 <p className="font-bold text-sm sm:text-base w-full truncate">
-                  {currentMeterType || t("meters.noType")}
+                  {getMeterTypeLabel(currentMeterType)}
                 </p>
                 <p className="font-medium text-xs sm:text-sm w-full truncate">
                   {currentMeterNumber || t("meters.noNumber")}

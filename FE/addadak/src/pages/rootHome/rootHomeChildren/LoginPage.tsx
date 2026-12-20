@@ -27,8 +27,8 @@ const Login = () => {
     }
 
     const fields: Array<inputs> = [
-        { class: "email", for: "email", label: t("auth.email"), type: "email", id: "email", obj: { required: t("validation.required"), pattern: { value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, message: t("validation.emailValid") } } },
-        { class: "password", for: "password", type: "password", label: t("auth.password"), id: "password", obj: { required: t("validation.passwordRequired"), pattern: { value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&'%])[A-Za-z\d@$!%*?&'%]{8,}$/, message: t("validation.passwordRule") }, minLength: { value: 8, message: t("validation.passwordMin") } } }
+        { class: "email", for: "email", label: t("auth.demoEmailLabel"), type: "email", id: "email", obj: { required: t("validation.required"), pattern: { value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, message: t("validation.emailValid") } } },
+        { class: "password", for: "password", type: "password", label: t("auth.demoPasswordLabel"), id: "password", obj: { required: t("validation.passwordRequired"), pattern: { value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&'%])[A-Za-z\d@$!%*?&'%]{8,}$/, message: t("validation.passwordRule") }, minLength: { value: 8, message: t("validation.passwordMin") } } }
     ];
 
     const gotoProfile = async (data: any) => {
@@ -117,12 +117,12 @@ const Login = () => {
                     <button
                         type='submit'
                         className={!isValid || isSubmitting
-                            ? `bg-my-white w-full text-sm sm:text-base py-2.5 font-bold text-blue rounded-lg cursor-not-allowed opacity-75 transition-all`
-                            : `bg-blue w-full text-sm sm:text-base py-2.5 font-bold text-my-white hover:text-blue hover:bg-my-white rounded-lg transition-all duration-300 shadow-md`
+                            ? `bg-my-white w-full min-w-[120px] whitespace-nowrap px-4 text-sm sm:text-base py-2.5 font-bold text-blue rounded-lg cursor-not-allowed opacity-75 transition-all`
+                            : `bg-blue w-full min-w-[120px] whitespace-nowrap px-4 text-sm sm:text-base py-2.5 font-bold text-my-white hover:text-blue hover:bg-my-white rounded-lg transition-all duration-300 shadow-md`
                         }
                         disabled={!isValid || isSubmitting}
                     >
-                        {isSubmitting || !isValid ? t("common.loading") : t("auth.login")}
+                        {isSubmitting ? t("common.loading") : t("auth.login")}
                     </button>
 
                     <button

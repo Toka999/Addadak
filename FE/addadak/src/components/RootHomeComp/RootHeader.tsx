@@ -11,11 +11,11 @@ const RootHeader = () => {
             <Logo textcolor="purple" logowidth={65}></Logo>
             <div className="buttons flex flex-row items-center gap-2 sm:gap-4 md:gap-6">
                 <LangBtn />
-                <button className="h-10 w-16 rounded-lg border border-secondary-purple bg-my-white font-bold text-secondary-purple shadow-md transition-all duration-300 hover:cursor-pointer hover:bg-secondary-purple hover:text-my-white sm:w-20">
+                <button className="flex h-10 min-w-[92px] items-center justify-center whitespace-nowrap rounded-lg border border-secondary-purple bg-my-white px-3 text-xs font-bold text-secondary-purple shadow-md transition-all duration-300 hover:cursor-pointer hover:bg-secondary-purple hover:text-my-white sm:min-w-[110px] sm:text-sm">
                     <NavLink to="/user/login">{t("nav.login")}</NavLink>
                 </button>
 
-                <button className="h-10 w-20 rounded-lg bg-secondary-purple px-2 font-bold text-my-white shadow-md transition-all duration-300 hover:cursor-pointer hover:border hover:border-secondary-purple hover:bg-my-white hover:text-secondary-purple sm:w-24">
+                <button className="flex h-10 min-w-[92px] items-center justify-center whitespace-nowrap rounded-lg bg-secondary-purple px-3 text-xs font-bold text-my-white shadow-md transition-all duration-300 hover:cursor-pointer hover:border hover:border-secondary-purple hover:bg-my-white hover:text-secondary-purple sm:min-w-[110px] sm:text-sm">
                     <NavLink to="/user/register">{t("nav.signUp")}</NavLink>
                 </button>
             </div>

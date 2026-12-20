@@ -6,24 +6,23 @@ import {
   useStripe,
   useElements,
 } from "@stripe/react-stripe-js";
+import { useTranslation } from "react-i18next";
 import { X } from "lucide-react";
 
-// Initialize Stripe outside the render tree using environment variables
 const stripePromise = loadStripe(
   "pk_test_51TuUv1ABQ9aIjWR8Vyf4w8Vb60hWdBjwfZFCxbbEhJS9o9wDr3M3H5EZbOOAuxBESxn4DGr3yYbVW3vS4BaYaaMB00qUDzwPnY"
 );
-console.log(stripePromise);
+
 interface CheckoutFormProps {
   onClose: () => void;
   onSuccess?: () => void;
 }
 
 const CheckoutForm: React.FC<CheckoutFormProps> = ({ onClose, onSuccess }) => {
+  const { t } = useTranslation();
   const stripe = useStripe();
   const elements = useElements();
 
-  console.log(stripe);
-console.log(elements);
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -44,7 +43,7 @@ console.log(elements);
     });
 
     if (error) {
-      setErrorMessage(error.message || "Something went wrong with the payment.");
+      setErrorMessage(error.message || t("payment.stripeError"));
       setIsProcessing(false);
     } else if (paymentIntent && paymentIntent.status === "succeeded") {
       onClose();
@@ -60,19 +59,18 @@ console.log(elements);
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      {/* Stripe Payment Input Field */}
       <PaymentElement />
 
       {errorMessage && (
-        <p className="text-red-500 text-xs font-semibold">{errorMessage}</p>
+        <p className="text-xs font-semibold text-red-500">{errorMessage}</p>
       )}
 
       <button
         type="submit"
         disabled={!stripe || isProcessing}
-        className="w-full py-3 bg-[var(--color-secondary-purple,#8B5CF6)] text-white text-sm font-bold rounded-xl hover:opacity-90 transition-all disabled:opacity-50 mt-4 shadow-md"
+        className="mt-4 w-full rounded-xl bg-[var(--color-secondary-purple,#8B5CF6)] py-3 text-sm font-bold text-white shadow-md transition-all hover:opacity-90 disabled:opacity-50"
       >
-        {isProcessing ? "Processing..." : "Pay Now"}
+        {isProcessing ? t("payment.processing") : t("payment.payNow")}
       </button>
     </form>
   );
@@ -89,8 +87,14 @@ export const StripeModal: React.FC<StripeModalProps> = ({
   onClose,
   onSuccess,
 }) => {
+  const { t, i18n } = useTranslation();
+  const locale = (i18n.language.toLowerCase().startsWith("ar") ? "ar" : "en") as
+    | "ar"
+    | "en";
+
   const options = {
     clientSecret,
+    locale,
     appearance: {
       theme: "stripe" as const,
       variables: {
@@ -104,21 +108,19 @@ export const StripeModal: React.FC<StripeModalProps> = ({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-[99999] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
     >
-      <div className="bg-white rounded-2xl p-6 w-full max-w-lg shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
-        {/* Header */}
-        <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-100">
-          <h3 className="text-base font-bold text-gray-800">Complete Payment</h3>
+      <div className="custom-scrollbar relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
+        <div className="mb-4 flex items-center justify-between border-b border-gray-100 pb-3">
+          <h3 className="text-base font-bold text-gray-800">{t("payment.completePayment")}</h3>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+            className="rounded-lg p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
           >
-            <X className="w-5 h-5" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Form Body Context */}
         <Elements stripe={stripePromise} options={options}>
           <CheckoutForm onClose={onClose} onSuccess={onSuccess} />
         </Elements>
