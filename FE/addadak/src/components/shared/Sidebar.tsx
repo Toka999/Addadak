@@ -5,17 +5,20 @@ import Logo from "../Badges/Logo";
 import { logout } from "../../store/authSlice";
 import type { AppDispatch } from "../../store/store";
 import api from "../../api/axios"
+import { useTranslation } from "react-i18next";
+
 interface SidebarProps {
     onClose?: () => void;
 }
 
 interface TabItem {
     icon: ReactElement;
-    title: string;
+    labelKey: string;
     link: string;
 }
 
 const Sidebar = ({ onClose }: SidebarProps) => {
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
 
@@ -33,10 +36,10 @@ const Sidebar = ({ onClose }: SidebarProps) => {
     };
 
     const tabs: TabItem[] = [
-        { icon: <i className="fa-regular fa-circle-user"></i>, title: "Profile", link: "/logged/user/profile" },
-        { icon: <i className="fa-solid fa-chart-line"></i>, title: "Dashboard", link: "/logged/user/dashboard/chart" },
-        { icon: <i className="fa-solid fa-eye"></i>, title: "Forecast", link: "/logged/user/dashboard/forecast" },
-        { icon: <i className="fa-regular fa-credit-card"></i>, title: "My wallet", link: "/logged/user/dashboard/credit" }
+        { icon: <i className="fa-regular fa-circle-user"></i>, labelKey: "nav.profile", link: "/logged/user/profile" },
+        { icon: <i className="fa-solid fa-chart-line"></i>, labelKey: "nav.dashboard", link: "/logged/user/dashboard/chart" },
+        { icon: <i className="fa-solid fa-eye"></i>, labelKey: "nav.forecast", link: "/logged/user/dashboard/forecast" },
+        { icon: <i className="fa-regular fa-credit-card"></i>, labelKey: "nav.myWallet", link: "/logged/user/dashboard/credit" }
     ];
 
     return (
@@ -56,8 +59,8 @@ const Sidebar = ({ onClose }: SidebarProps) => {
             </div>
 
             <div className="tabs flex flex-col gap-10 pt-10 text-2xl">
-                {tabs.map((ele, index) => (
-                    <div key={index} className={ele.title}>
+                {tabs.map((ele) => (
+                    <div key={ele.labelKey} className={ele.labelKey.split(".")[1]}>
                         <NavLink
                             to={ele.link}
                             onClick={onClose} // Closes off-canvas drawer on item click
@@ -68,7 +71,7 @@ const Sidebar = ({ onClose }: SidebarProps) => {
                             }
                         >
                             <div>{ele.icon}</div>
-                            <div>{ele.title}</div>
+                            <div>{t(ele.labelKey)}</div>
                         </NavLink>
                     </div>
                 ))}
@@ -81,7 +84,7 @@ const Sidebar = ({ onClose }: SidebarProps) => {
                     onClick={handleLogout}
                 >
                     <i className="fa-solid fa-arrow-right-from-bracket"></i>
-                    <div>Logout</div>
+                    <div>{t("nav.logout")}</div>
                 </button>
             </div>
         </aside>

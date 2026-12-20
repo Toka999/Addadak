@@ -6,10 +6,12 @@ import { login } from '../../../store/authSlice';
 import type { AppDispatch } from '../../../store/store';
 
 import Swal from 'sweetalert2';
+import { useTranslation } from 'react-i18next';
 import api from "../../../api/axios.tsx";
 
 
 const Login = () => {
+    const { t } = useTranslation();
     const { register, handleSubmit, formState: { errors, isValid, isSubmitting }, reset } = useForm({ mode: "onChange" });
     const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
@@ -25,14 +27,13 @@ const Login = () => {
     }
 
     const fields: Array<inputs> = [
-        { class: "email", for: "email", label: "Email :ezz@gmail.com", type: "email", id: "email", obj: { required: "Email is required", pattern: { value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, message: "Please enter a valid email format" } } },
-        { class: "password", for: "password", type: "password", label: "Password :Digi@Digi12&&", id: "password", obj: { required: "Password is required", pattern: { value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&'%])[A-Za-z\d@$!%*?&'%]{8,}$/, message: "password should have at least one capital letter, a small letter, a digit and a symbol" }, minLength: { value: 8, message: "min lenght of password should be 8 characters" } } }
+        { class: "email", for: "email", label: t("auth.email"), type: "email", id: "email", obj: { required: t("validation.required"), pattern: { value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, message: t("validation.emailValid") } } },
+        { class: "password", for: "password", type: "password", label: t("auth.password"), id: "password", obj: { required: t("validation.passwordRequired"), pattern: { value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&'%])[A-Za-z\d@$!%*?&'%]{8,}$/, message: t("validation.passwordRule") }, minLength: { value: 8, message: t("validation.passwordMin") } } }
     ];
 
     const gotoProfile = async (data: any) => {
         try {
             const res = await api.authApi.post("user/login", data, { withCredentials: true });
-            console.log(res);
             if (res.status == 200) {
 
                 dispatch(login({ nid: res.data.User.nationalID, id: res.data.User._id, firstName: res.data.User.firstName }));
@@ -40,29 +41,37 @@ const Login = () => {
                 reset();
             }
         } catch (error: any) {
-            const msg = error.response.data.message || error.response.data.msg
-            const status = error.response.status
+            const msg = error?.response?.data?.message || error?.response?.data?.msg || "";
+            const status = error?.response?.status;
+
             if (msg === "jwt expired") {
-                Swal.fire({
-                    title: 'Session Expired!',
-                    text: 'Please login again.',
-                    icon: 'error',
-                    confirmButtonText: 'Ok'
+                await Swal.fire({
+                    title: t("auth.sessionExpiredTitle"),
+                    text: t("auth.sessionExpiredText"),
+                    icon: "error",
+                    confirmButtonText: "Ok",
                 });
                 navigate("/user/login");
-
+                return;
             }
 
             if (status === 404) {
-                Swal.fire({
-                    title: 'Login Failed!',
-                    text: 'wrong email or password please try again.',
-                    icon: 'error',
-                    confirmButtonText: 'Ok'
+                await Swal.fire({
+                    title: t("auth.loginFailedTitle"),
+                    text: t("auth.loginFailedText"),
+                    icon: "error",
+                    confirmButtonText: "Ok",
                 });
                 navigate("/user/login");
-
+                return;
             }
+
+            await Swal.fire({
+                title: t("auth.loginFailedTitle"),
+                text: msg || t("common.genericError"),
+                icon: "error",
+                confirmButtonText: "Ok",
+            });
         }
     }
 
@@ -72,7 +81,7 @@ const Login = () => {
         <section className='w-full items-center justify-center bg-black/10 px-4 sm:px-6 flex flex-col min-h-[calc(100vh-106px)] py-8 sm:py-12 gap-6 sm:gap-8 md:gap-10'>
             <div className="texts w-full max-w-sm sm:max-w-md">
                 <h2 className='text-center font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight'>
-                    Login to your account
+                    {t("auth.loginTitle")}
                 </h2>
             </div>
 
@@ -113,7 +122,7 @@ const Login = () => {
                         }
                         disabled={!isValid || isSubmitting}
                     >
-                        {isSubmitting || !isValid ? "Loading...." : "Login"}
+                        {isSubmitting || !isValid ? t("common.loading") : t("auth.login")}
                     </button>
 
                     <button
@@ -121,7 +130,7 @@ const Login = () => {
                         onClick={() => reset()}
                         className='bg-gas-yellow w-full text-sm sm:text-base py-2.5 font-bold text-black hover:text-gas-yellow hover:bg-black transition-all duration-300 rounded-lg shadow-md'
                     >
-                        Clear
+                        {t("auth.clear")}
                     </button>
                 </div>
             </form>

@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import type { RootState, AppDispatch } from "../../store/store";
 import { setMeterData } from "../../store/meterSlice";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export interface Meter {
   _id?: {
@@ -22,6 +23,7 @@ interface Props {
 }
 
 const OwnedMeters = ({ meters, getUserTier, getUserReadings }: Props) => {
+  const { t } = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const { meterNumber } = useSelector((state: RootState) => state.meter);
 
@@ -59,7 +61,7 @@ const OwnedMeters = ({ meters, getUserTier, getUserReadings }: Props) => {
     <div className="w-full border border-secondary-purple rounded-2xl p-4 sm:p-6 flex flex-col gap-4 sm:gap-6">
       <div className="flex items-center justify-between">
         <h1 className="text-secondary-purple text-xl sm:text-2xl font-bold">
-          Owned Meters
+          {t("meters.title")}
         </h1>
 
         {/* Navigation Arrows */}
@@ -69,7 +71,7 @@ const OwnedMeters = ({ meters, getUserTier, getUserReadings }: Props) => {
               onClick={() => handleScroll("left")}
               disabled={!canScrollLeft}
               className="p-1.5 sm:p-2 rounded-full border border-secondary-purple text-secondary-purple hover:bg-secondary-purple hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-secondary-purple disabled:cursor-not-allowed transition-all"
-              aria-label="Scroll left"
+              aria-label={t("meters.scrollLeft")}
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -77,7 +79,7 @@ const OwnedMeters = ({ meters, getUserTier, getUserReadings }: Props) => {
               onClick={() => handleScroll("right")}
               disabled={!canScrollRight}
               className="p-1.5 sm:p-2 rounded-full border border-secondary-purple text-secondary-purple hover:bg-secondary-purple hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-secondary-purple disabled:cursor-not-allowed transition-all"
-              aria-label="Scroll right"
+              aria-label={t("meters.scrollRight")}
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -125,20 +127,20 @@ const OwnedMeters = ({ meters, getUserTier, getUserReadings }: Props) => {
                 }`}
               >
                 <p className="font-bold text-sm sm:text-base w-full truncate">
-                  {currentMeterType || "No type"}
+                  {currentMeterType || t("meters.noType")}
                 </p>
                 <p className="font-medium text-xs sm:text-sm w-full truncate">
-                  {currentMeterNumber || "No Number"}
+                  {currentMeterNumber || t("meters.noNumber")}
                 </p>
                 <p className="text-xs opacity-80 w-full truncate" title={currentAddress}>
-                  {currentAddress || "No address"}
+                  {currentAddress || t("meters.noAddress")}
                 </p>
               </button>
             );
           })
         ) : (
           <p className="w-full text-gray-500 text-center py-6 text-sm sm:text-base">
-            No Meters for this user
+            {t("meters.empty")}
           </p>
         )}
       </div>

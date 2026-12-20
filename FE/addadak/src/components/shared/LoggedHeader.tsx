@@ -3,64 +3,79 @@ import gas from "../../assets/Gas.png";
 import spark from "../../assets/spark.png";
 import water from "../../assets/WaterDrop.png";
 import { useSelector, useDispatch } from "react-redux";
+import { useTranslation } from "react-i18next";
 import type { RootState, AppDispatch } from "../../store/store";
 import { utilityHandler } from "../../store/utilitySlice";
+import LangBtn from "./LangBtn";
 
 interface LoggedHeaderProps {
     onMenuClick: () => void;
 }
 
 const LoggedHeader = ({ onMenuClick }: LoggedHeaderProps) => {
+    const { t } = useTranslation();
     const { firstName } = useSelector((state: RootState) => state.auth);
     const dispatch = useDispatch<AppDispatch>();
     const { utility } = useSelector((state: RootState) => state.utility);
 
+    const linkClass = (isActiveUtility: string, activeClass: string) =>
+        `flex h-10 w-10 flex-row items-center justify-center rounded-xl p-1.5 transition-all duration-300 sm:h-auto sm:w-14 lg:w-32 lg:gap-3 lg:p-2 ${
+            utility === isActiveUtility
+                ? `bg-secondary-purple text-my-white ${activeClass}`
+                : "text-black/40 hover:text-black"
+        }`;
+
     return (
-        <header className="flex flex-row justify-between items-center px-4 md:px-10 h-20 bg-secondary-purple/20 border-b border-b-secondary-purple shadow-lg w-full py-3">
-            {/* Left side container: Hamburger button (mobile/tablet only) + Welcome Title */}
-            <div className="flex items-center gap-3">
+        <header className="flex min-h-[64px] w-full flex-row items-center justify-between gap-2 border-b border-b-secondary-purple bg-secondary-purple/20 px-3 py-2 shadow-lg sm:px-6 md:px-10">
+            {/* Left side: hamburger + welcome title */}
+            <div className="flex min-w-0 flex-1 items-center gap-2">
                 <button
                     onClick={onMenuClick}
-                    className="md:hidden text-secondary-purple hover:text-secondary-purple/80 text-2xl focus:outline-none"
+                    className="shrink-0 text-2xl text-secondary-purple hover:text-secondary-purple/80 focus:outline-none md:hidden"
                     aria-label="Open sidebar"
                 >
                     <i className="fa-solid fa-bars"></i>
                 </button>
-                <div className="title text-xl sm:text-2xl md:text-4xl font-bold transition-all">
-                    Welcome, {firstName}
+                <div className="title truncate text-base font-bold transition-all sm:text-2xl md:text-4xl">
+                    {t("nav.welcome", { name: firstName || "" })}
                 </div>
             </div>
 
-            <div className="buttons gap-5 flex flex-row border rounded-xl p-1 border-secondary-purple shadow-md shadow-secondary-purple/40">
+            <div className="flex shrink-0 items-center gap-2">
+                <LangBtn />
+
+                {/* Utility switcher */}
+                <div className="buttons flex flex-row items-center gap-1 rounded-xl border border-secondary-purple p-1 shadow-md shadow-secondary-purple/40 sm:gap-2">
                 <NavLink
                     to="/logged/user/dashboard/chart"
-                    className={`rounded-xl flex flex-row items-center gap-3 justify-center w-auto md:w-40 p-2 sm:p-0 duration-300
-                    ${utility === "Electricity" ? "bg-secondary-purple text-my-white hover:text-electric-cyan" : "text-black/40 hover:text-black"}`}
+                    className={linkClass("Electricity", "hover:text-electric-cyan")}
                     onClick={() => dispatch(utilityHandler({ utility: "Electricity" }))}
+                    title={t("nav.electricity")}
                 >
-                    <img src={spark} alt="sparkIcon" className="w-10 h-10 sm:w-10 sm:h-10 md:w-12 md:h-12 object-contain" />
-                    <span className="font-bold hidden md:inline">Electricity</span>
+                    <img src={spark} alt={t("nav.electricity")} className="h-7 w-7 shrink-0 object-contain sm:h-9 sm:w-9" />
+                    <span className="hidden font-bold lg:inline">{t("nav.electricity")}</span>
                 </NavLink>
 
                 <NavLink
                     to="/logged/user/dashboard/chart"
-                    className={`duration-300 rounded-xl flex flex-row items-center gap-3 w-auto md:w-40 p-2 sm:p-0 justify-center
-                    ${utility === "Gas" ? "bg-secondary-purple text-my-white hover:text-gas-yellow" : "text-black/40 hover:text-black"}`}
+                    className={linkClass("Gas", "hover:text-gas-yellow")}
                     onClick={() => dispatch(utilityHandler({ utility: "Gas" }))}
+                    title={t("nav.gas")}
                 >
-                    <img src={gas} alt="fireIcon" className="w-10 h-10 sm:w-10 sm:h-10 md:w-12 md:h-12 object-contain" />
-                    <span className="font-bold hidden md:inline">Gas</span>
+                    <img src={gas} alt={t("nav.gas")} className="h-7 w-7 shrink-0 object-contain sm:h-9 sm:w-9" />
+                    <span className="hidden font-bold lg:inline">{t("nav.gas")}</span>
                 </NavLink>
 
                 <NavLink
                     to="/logged/user/dashboard/chart"
-                    className={`duration-300 rounded-xl flex flex-row items-center gap-3 w-auto md:w-40 p-2 sm:p-0 justify-center
-                    ${utility === "Water" ? "bg-secondary-purple text-my-white hover:text-blue" : "text-black/40 hover:text-black"}`}
+                    className={linkClass("Water", "hover:text-blue")}
                     onClick={() => dispatch(utilityHandler({ utility: "Water" }))}
+                    title={t("nav.water")}
                 >
-                    <img src={water} alt="waterIcon" className="w-10 h-10 sm:w-10 sm:h-10 md:w-12 md:h-12 object-contain" />
-                    <span className="font-bold hidden md:inline">Water</span>
+                    <img src={water} alt={t("nav.water")} className="h-7 w-7 shrink-0 object-contain sm:h-9 sm:w-9" />
+                    <span className="hidden font-bold lg:inline">{t("nav.water")}</span>
                 </NavLink>
+                </div>
             </div>
         </header>
     );

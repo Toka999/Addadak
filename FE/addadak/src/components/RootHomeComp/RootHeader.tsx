@@ -1,51 +1,26 @@
 import Logo from "../Badges/Logo";
 import { NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import LangBtn from "../shared/LangBtn";
 
-const RootHeader=()=>{
-    return(
-        <header className="flex flex-row
-         justify-between items-center
-         border-b border-secondary-purple
-         shadow-lg px-4 py-3 md:py-4
-         sm:px-6 md:px-16 lg:px-24 
-         sticky top-0 z-50 w-full
-         backdrop-blur-sm 
-         bg-secondary-purple/20">
+const RootHeader = () => {
+    const { t } = useTranslation();
+
+    return (
+        <header className="sticky top-0 z-50 flex w-full flex-row items-center justify-between gap-2 border-b border-secondary-purple bg-secondary-purple/20 px-4 py-3 shadow-lg backdrop-blur-sm sm:px-6 md:px-16 lg:px-24 md:py-4">
             <Logo textcolor="purple" logowidth={65}></Logo>
-            <div className="buttons flex flex-row gap-3 sm:gap-6 ">
-                <button className="shadow-md
-                 bg-my-white
-                 border border-secondary-purple
-                 w-20 h-10 m-auto 
-                 rounded-lg 
-                 text-secondary-purple font-bold
-                 hover:bg-secondary-purple
-                 hover:text-my-white
-                 hover:cursor-pointer
-                 duration-300">
-                    <NavLink to="/user/login">Login</NavLink>
+            <div className="buttons flex flex-row items-center gap-2 sm:gap-4 md:gap-6">
+                <LangBtn />
+                <button className="h-10 w-16 rounded-lg border border-secondary-purple bg-my-white font-bold text-secondary-purple shadow-md transition-all duration-300 hover:cursor-pointer hover:bg-secondary-purple hover:text-my-white sm:w-20">
+                    <NavLink to="/user/login">{t("nav.login")}</NavLink>
                 </button>
 
-                <button className="shadow-md
-                 w-20 h-10
-                 m-auto px-2 
-                 bg-secondary-purple 
-                 rounded-lg 
-                 text-my-white font-bold
-                 hover:bg-my-white
-                 hover:border
-                 hover:border-secondary-purple
-                 hover:text-secondary-purple 
-                 hover:cursor-pointer
-                 duration-300">
-                    <NavLink to="/user/register">Sign Up</NavLink>
-                    
+                <button className="h-10 w-20 rounded-lg bg-secondary-purple px-2 font-bold text-my-white shadow-md transition-all duration-300 hover:cursor-pointer hover:border hover:border-secondary-purple hover:bg-my-white hover:text-secondary-purple sm:w-24">
+                    <NavLink to="/user/register">{t("nav.signUp")}</NavLink>
                 </button>
             </div>
-
-
         </header>
-
     );
-}
+};
+
 export default RootHeader;

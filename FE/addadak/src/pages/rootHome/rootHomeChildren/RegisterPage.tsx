@@ -1,11 +1,13 @@
 import {useForm} from 'react-hook-form'
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2'
+import { useTranslation } from 'react-i18next'
 import api from '../../../api/axios.tsx'
 
 
 const Register=()=>{
 
+    const { t } = useTranslation();
     const {register, handleSubmit, formState:{errors,isValid,isSubmitting}, reset, watch}=useForm({mode:"onChange"});
     const navigate=useNavigate();
 
@@ -21,14 +23,14 @@ const Register=()=>{
 
     const fields:Array<inputs>=[
 
-        {class:"firstName",for:"firstName",label:"First Name",type:"text" ,id:"firstName",obj:{required:"First name is required", pattern:{value:/^[a-zA-Z]/,message:"First Name accepts letters only"} }},
-        {class:"lastName",for:"lastName",label:"Last Name",type:"text" ,id:"lastName",obj:{required:"Last name is required", pattern:{value:/^[a-zA-Z]/,message:"Last Name accepts letters only"} }},
-        {class:"age",for:"age",label:"Age",type:"number" ,id:"age",obj:{required:"Age is required", min:{value:21,message:"Minimum age is 21"}, max:{value:90, message:"Maximum age is 90"} }},
-        {class:"email",for:"email",label:"Email",type:"email" ,id:"email",obj:{required:"Email is required", pattern:{value:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,message:"Please enter a valid email format"}}},
-        {class:"password" , for :"password", type:"password",label:"Password" , id:"password", obj:{required:"Password is required", pattern:{value:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&'%])[A-Za-z\d@$!%*?&'%]{8,}$/ ,message:"password should have at least one capital letter, a small letter, a digit and a symbol"},minLength:{value:8,message:"min lenght of password should be 8 characters"}}},
-        {class:"confirm" ,for:"confirm",type:"password" ,label:"Confirm Password" ,id:"confirm",obj:{required:"Please confirm your password",validate:(value:any)=>value===watch("password")||"passwords are not matching" }},
-        {class:"phone" ,for:"phone",type:"text" ,label:"Phone Number" ,id:"phone",obj:{required:"Phone number is required",pattern:{value:/^(?:\+20|20)?0?1[0125]\d{8}$/, message:"only Egyptian numbers are allowed"},minLength:{value:11, message:"Phone number should be 11 digits"}}} ,
-        {class:"nationalID" ,for:"nationalID", label:"National ID",type:"text" ,id:"nationalID",obj:{required:"National Id is required",pattern:{value:/^([23])(?:\d{2})(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])(?:\d{7})$/, message:"Only Egytian national IDs are allowed"} }},
+        {class:"firstName",for:"firstName",label:t("auth.firstName"),type:"text" ,id:"firstName",obj:{required:t("validation.firstNameRequired"), pattern:{value:/^[a-zA-Z]/,message:t("validation.firstNameLetters")} }},
+        {class:"lastName",for:"lastName",label:t("auth.lastName"),type:"text" ,id:"lastName",obj:{required:t("validation.lastNameRequired"), pattern:{value:/^[a-zA-Z]/,message:t("validation.lastNameLetters")} }},
+        {class:"age",for:"age",label:t("auth.age"),type:"number" ,id:"age",obj:{required:t("validation.ageRequired"), min:{value:21,message:t("validation.ageMin")}, max:{value:90, message:t("validation.ageMax")} }},
+        {class:"email",for:"email",label:t("auth.email"),type:"email" ,id:"email",obj:{required:t("validation.required"), pattern:{value:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,message:t("validation.emailValid")}}},
+        {class:"password" , for :"password", type:"password",label:t("auth.password") , id:"password", obj:{required:t("validation.passwordRequired"), pattern:{value:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&'%])[A-Za-z\d@$!%*?&'%]{8,}$/ ,message:t("validation.passwordRule")},minLength:{value:8,message:t("validation.passwordMin")}}},
+        {class:"confirm" ,for:"confirm",type:"password" ,label:t("auth.confirmPassword") ,id:"confirm",obj:{required:t("validation.confirmRequired"),validate:(value:any)=>value===watch("password")||t("validation.passwordMismatch") }},
+        {class:"phone" ,for:"phone",type:"text" ,label:t("auth.phone") ,id:"phone",obj:{required:t("validation.phoneRequired"),pattern:{value:/^(?:\+20|20)?0?1[0125]\d{8}$/, message:t("validation.phonePattern")},minLength:{value:11, message:t("validation.phoneLength")}}} ,
+        {class:"nationalID" ,for:"nationalID", label:t("auth.nationalId"),type:"text" ,id:"nationalID",obj:{required:t("validation.nationalRequired"),pattern:{value:/^([23])(?:\d{2})(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])(?:\d{7})$/, message:t("validation.nationalPattern")} }},
 
     ];
 
@@ -41,9 +43,9 @@ const Register=()=>{
             const res=await api.authApi.post("user/register",data);
             if(res.status===201){
                 
-                Swal.fire({
-                    title: 'Registration Completed!',
-                    text: 'Please login ',
+                await Swal.fire({
+                    title: t("auth.registerSuccessTitle"),
+                    text: t("auth.registerSuccessText"),
                     icon: 'success',
                     confirmButtonText: 'Ok'
                 }); 
@@ -55,17 +57,26 @@ const Register=()=>{
             
            
         }catch(error:any){
-            const msg=error.response.status
-            if (msg ===400){
-                Swal.fire({
-                    title: 'User Already Registered',
-                    text: 'Please login',
+            const status = error?.response?.status;
+            const msg = error?.response?.data?.message || error?.response?.data?.msg || "";
+
+            if (status === 400) {
+                await Swal.fire({
+                    title: t("auth.alreadyRegisteredTitle"),
+                    text: t("auth.alreadyRegisteredText"),
                     icon: 'error',
                     confirmButtonText: 'Ok'
-                    }); 
+                });
+                navigate("/user/login");
+                return;
             }
-            navigate("/user/login");
-            
+
+            await Swal.fire({
+                title: t("auth.registerFailedTitle"),
+                text: msg || t("common.genericError"),
+                icon: 'error',
+                confirmButtonText: 'Ok'
+            });
         }
     }
     
@@ -74,9 +85,9 @@ const Register=()=>{
         
         <section className=' justify-center items-center bg-black/10 px-4 md:px-12 flex flex-col lg:flex-row min-h-[calc(100vh-80px)] py-6 gap-8 lg:gap-16 w-full overflow-hidden '>
             <div className="texts w-200 flex flex-col gap-5 px-5   ">
-                <h2 className='text-center font-bold text-2xl sm:text-4xl lg:text-5xl'>Create your own account,</h2>
-                <h2 className='text-center font-bold text-2xl sm:text-4xl lg:text-5xl'>and track your</h2>
-                <h2 className='text-center font-bold text-2xl sm:text-4xl lg:text-5xl'>home meters</h2>
+                <h2 className='text-center font-bold text-2xl sm:text-4xl lg:text-5xl'>{t("auth.registerTitle1")}</h2>
+                <h2 className='text-center font-bold text-2xl sm:text-4xl lg:text-5xl'>{t("auth.registerTitle2")}</h2>
+                <h2 className='text-center font-bold text-2xl sm:text-4xl lg:text-5xl'>{t("auth.registerTitle3")}</h2>
             </div>
         
             
@@ -151,10 +162,10 @@ const Register=()=>{
                 <div className="buttons flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4 w-full  sm:text-4xl lg:text-xl">
 
                     <button type='submit'   className={!isValid||isSubmitting?`bg-my-white px-10 w-40  py-2 font-bold text-blue rounded-lg`:`rounded-lg w-40 bg-blue px-10 py-2 font-bold text-my-white hover:text-blue hover:bg-my-white`} disabled={!isValid||isSubmitting}>
-                        {isSubmitting || !isValid? "Loading...." : "Submit" }
+                        {isSubmitting || !isValid ? t("common.loading") : t("auth.submit") }
                     </button>
 
-                    <button type='button' onClick={()=>reset()} className='rounded-lg bg-gas-yellow px-10 py-2 w-40 font-bold text-black hover:text-gas-yellow hover:bg-black duration-300'>Clear</button>
+                    <button type='button' onClick={()=>reset()} className='rounded-lg bg-gas-yellow px-10 py-2 w-40 font-bold text-black hover:text-gas-yellow hover:bg-black duration-300'>{t("auth.clear")}</button>
 
                 </div>
             </form>

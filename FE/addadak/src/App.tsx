@@ -11,7 +11,7 @@ import Mycredit from './pages/loggedUser/loggedUserChidlren/Mycredit';
 import AuthGuard from './components/shared/AuthGuard';
 import './App.css';
 import { useEffect, type ReactElement } from 'react';
-import { Routes,Route } from 'react-router-dom';
+import { Navigate, Routes,Route } from 'react-router-dom';
 import NotFound from './pages/NotFound';
 import { useDispatch } from 'react-redux';
 import type { AppDispatch } from './store/store';
@@ -77,7 +77,7 @@ function App() {
         <Route path='/' element={<RootHome/>}>
           <Route  index element={<RootBody></RootBody>}></Route>
           {
-            rootchildrenRoutings.map((ele:any,index:number)=>{
+            rootchildrenRoutings.map((ele: routings, index: number) => {
                 return(<Route path={ele.path} key={index} element={ele.element}/>)
             })
           }
@@ -85,24 +85,22 @@ function App() {
         </Route>
         <Route element={<AuthGuard/>}>
           <Route path="/logged" element={<LoggedRoot></LoggedRoot>}>
+            <Route index element={<Navigate to="user/dashboard/chart" replace />} />
           {
-            mainRoutings.map((ele:any,index:number)=>{ 
-              if(ele.children)
+            mainRoutings.map((ele: routings, index: number) => {
+              if (ele.children)
               {
                 return(
                   <Route path={ele.path} key={index} element={ele.element}>
                     {
-                      ele.children.map((ele:any, index:number)=>{
-                        return(<Route path={ele.path}  key={index} element={ele.element}></Route>)
-                        
+                      ele.children.map((child: routings, childIndex: number) => {
+                        return(<Route path={child.path} key={childIndex} element={child.element}></Route>)
                       })
-
                     }
                   </Route>
                 )
               }
-              else{return(<Route path={ele.path} key={index} element={ele.element}></Route>)}
-
+              else { return (<Route path={ele.path} key={index} element={ele.element}></Route>) }
             })
           }
           </Route>

@@ -8,7 +8,9 @@ import api from "../../../api/axios.tsx";
 import type { RootState, AppDispatch } from '../../../store/store.tsx';
 import { consumptions } from "../../../store/consumptionSlice.tsx";
 import {setMeterData} from "../../../store/meterSlice.tsx"
+import { useTranslation } from "react-i18next";
 const Dashboard = () => {
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
     
@@ -64,11 +66,25 @@ const Dashboard = () => {
             setMeters(fetchedMeters);
 
             if (fetchedMeters && fetchedMeters.length > 0) {
-                const firstMeterNumber = fetchedMeters[0].meterNumber;
+                const firstMeter = fetchedMeters[0];
+                const firstMeterNumber =
+                    typeof firstMeter?._id === "object"
+                        ? firstMeter._id?.meterNumber
+                        : firstMeter?.meterNumber;
+                const firstMeterType =
+                    typeof firstMeter?._id === "object"
+                        ? firstMeter._id?.meterType
+                        : firstMeter?.meterType;
+
                 if (firstMeterNumber) {
                     getUserTier(firstMeterNumber);
                     getUserReadings(firstMeterNumber);
-                    dispatch(setMeterData({ meterNumber: firstMeterNumber }))
+                    dispatch(
+                        setMeterData({
+                            meterNumber: firstMeterNumber,
+                            meterType: firstMeterType,
+                        })
+                    );
                 }
             }
         } catch (error: any) {
@@ -106,7 +122,7 @@ const Dashboard = () => {
                     </div>
                 ) : (
                     <div className="flex items-center justify-center w-full min-h-[200px] text-gray-400 text-sm italic py-10 bg-white/50 rounded-2xl border border-dashed border-gray-200">
-                        Loading data ...
+                        {t("dashboard.loadingData")}
                     </div>
                 )}
             </div>
