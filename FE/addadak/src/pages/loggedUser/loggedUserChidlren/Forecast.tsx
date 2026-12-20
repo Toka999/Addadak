@@ -93,7 +93,7 @@ const Forecast = () => {
   }, [getPrediction]);
 
   return (
-    <div className="flex min-h-[460px] w-full max-w-2xl flex-col justify-between rounded-3xl border border-gray-300/80 bg-[#EBE8E1]/60 p-6 shadow-sm backdrop-blur-md transition-all duration-300">
+    <div className="flex min-h-[360px] w-full max-w-2xl flex-col justify-between rounded-3xl border border-gray-300/80 bg-[#EBE8E1]/60 p-5 shadow-sm backdrop-blur-md transition-all duration-300 sm:p-6">
       {/* Header with utility badge */}
       <div className="flex items-center justify-between border-b border-gray-300/60 pb-4">
         <div className="flex items-center gap-2">

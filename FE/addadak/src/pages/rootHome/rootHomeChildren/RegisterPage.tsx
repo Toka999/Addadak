@@ -83,8 +83,8 @@ const Register=()=>{
     return (
         
         
-        <section className=' justify-center items-center bg-black/10 px-4 md:px-12 flex flex-col lg:flex-row min-h-[calc(100vh-80px)] py-6 gap-8 lg:gap-16 w-full overflow-hidden '>
-            <div className="texts w-200 flex flex-col gap-5 px-5   ">
+        <section className='flex h-full w-full flex-col items-center justify-center gap-4 overflow-hidden bg-black/10 px-4 py-3 sm:gap-6 md:px-12 lg:flex-row lg:gap-12'>
+            <div className="texts flex w-full max-w-sm flex-col gap-3 px-2 sm:gap-4">
                 <h2 className='text-center font-bold text-2xl sm:text-4xl lg:text-5xl'>{t("auth.registerTitle1")}</h2>
                 <h2 className='text-center font-bold text-2xl sm:text-4xl lg:text-5xl'>{t("auth.registerTitle2")}</h2>
                 <h2 className='text-center font-bold text-2xl sm:text-4xl lg:text-5xl'>{t("auth.registerTitle3")}</h2>
@@ -92,9 +92,9 @@ const Register=()=>{
         
             
             <form method="post" 
-             className="flex w-full lg:w-1/2 max-w-lg flex-col gap-5 bg-secondary-purple rounded-2xl px-6 py-8 md:px-10 md:py-8 shadow-xl mx-auto"
+             className="mx-auto flex max-h-full w-full max-w-lg flex-col gap-3 overflow-y-auto rounded-2xl bg-secondary-purple px-5 py-5 shadow-xl sm:gap-4 sm:px-8 lg:w-1/2"
              onSubmit={handleSubmit(gotoProfile)}>
-                <div className="rows flex flex-col sm:flex-row gap-4 sm:gap-6 justify-between w-full">
+                <div className="rows flex flex-col sm:flex-row gap-3 sm:gap-4 justify-between w-full">
                     {
 
                         fields.map
@@ -107,7 +107,7 @@ const Register=()=>{
                                     
                                         <div key={index} className={`${ele.class} flex flex-col gap-2 `}>
                                         
-                                            <label htmlFor={ele.for} className='text-my-white font-bold text-xl'>{ele.label}</label>
+                                            <label htmlFor={ele.for} className='text-my-white font-bold text-base sm:text-lg'>{ele.label}</label>
                                             <input className='rounded-lg border bg-my-white ps-5 py-1' type={ele.type} id={ele.id} {...register(ele.id,ele.obj)}/>
                                             {errors[ele.id]&&
                                                 (
@@ -126,7 +126,7 @@ const Register=()=>{
                     }
 
                 </div>
-                <div className="rows flex flex-col justify-around gap-5 ">
+                <div className="rows flex flex-col justify-around gap-3 sm:gap-4 ">
                     {
 
                         fields.map
@@ -139,7 +139,7 @@ const Register=()=>{
                                     
                                         <div key={index} className={`${ele.class} flex flex-col gap-2`}>
                                         
-                                            <label htmlFor={ele.for} className='text-my-white font-bold text-xl'>{ele.label}</label>
+                                            <label htmlFor={ele.for} className='text-my-white font-bold text-base sm:text-lg'>{ele.label}</label>
                                             <input className='rounded-lg border bg-my-white ps-5 py-1' type={ele.type} id={ele.id} {...register(ele.id,ele.obj)}/>
                                             {
                                                 errors[ele.id]&&

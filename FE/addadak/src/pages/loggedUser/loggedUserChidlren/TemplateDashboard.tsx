@@ -112,8 +112,8 @@ const Dashboard = () => {
     }, [nid, utility]);
 
     return (
-        <div className="flex flex-col lg:flex-row w-full min-w-0 justify-between items-center lg:items-start gap-8 lg:gap-10 py-4 sm:py-6 transition-all duration-300">
-            <div className="flex flex-col w-full max-w-3xl min-w-0 items-center gap-8 lg:gap-10">
+        <div className="flex w-full min-w-0 flex-col items-center justify-between gap-4 py-2 transition-all duration-300 sm:py-4 lg:flex-row lg:items-start lg:gap-8">
+            <div className="flex w-full max-w-3xl min-w-0 flex-col items-center gap-4 lg:gap-6">
                 <OwnedMeters meters={meters} getUserReadings={getUserReadings} getUserTier={getUserTier} />
                 
                 {chartData && chartData.length > 0 ? (

@@ -152,7 +152,7 @@ const ChartDashboard = () => {
   );
 
   return (
-    <div className="relative mx-auto flex h-[500px] w-full max-w-2xl flex-col items-center overflow-hidden rounded-3xl border border-white/50 bg-gradient-to-br from-white/30 via-white/10 to-white/5 p-4 shadow-[0_20px_60px_-15px_rgba(49,18,61,0.45)] backdrop-blur-xl sm:p-6">
+    <div className="relative mx-auto flex h-[clamp(320px,calc(100vh-290px),500px)] w-full max-w-2xl flex-col items-center overflow-hidden rounded-3xl border border-white/50 bg-gradient-to-br from-white/30 via-white/10 to-white/5 p-4 shadow-[0_20px_60px_-15px_rgba(49,18,61,0.45)] backdrop-blur-xl sm:p-6">
       {/* Glass reflections */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/45 via-transparent to-white/10" />
       <div className="pointer-events-none absolute -top-24 -right-16 h-64 w-64 rounded-full bg-white/25 blur-3xl" />
