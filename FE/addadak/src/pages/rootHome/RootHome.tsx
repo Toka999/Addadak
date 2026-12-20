@@ -3,9 +3,9 @@ import { Outlet } from "react-router-dom";
 
 const RootHome = () => {
     return (
-        <div className="flex h-screen w-full flex-col overflow-hidden">
+        <div className="min-h-screen w-full flex flex-col overflow-x-hidden">
             <RootHeader />
-            <main className="min-h-0 w-full flex-1 overflow-hidden">
+            <main className="flex-1 w-full">
                 <Outlet />
             </main>
         </div>

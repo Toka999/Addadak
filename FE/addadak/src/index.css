@@ -10,13 +10,6 @@
   --color-my-white:#FDF8FF;
 }
 
-html,
-body,
-#root {
-  height: 100%;
-  overflow: hidden;
-}
-
 body{
   background-color: var(--color-light-background);
 }

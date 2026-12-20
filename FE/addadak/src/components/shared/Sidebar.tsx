@@ -43,7 +43,7 @@ const Sidebar = ({ onClose }: SidebarProps) => {
     ];
 
     return (
-        <aside className="flex h-full w-[235px] flex-col overflow-y-auto bg-secondary-purple px-4 py-1.5 text-my-white shadow-lg md:w-[235px] md:shadow-none lg:w-[320px]">
+        <aside className="bg-secondary-purple flex flex-col text-my-white px-6 py-1.5 w-[280px] md:w-[250px] lg:w-[340px] h-full shadow-lg md:shadow-none">
             {/* Top Bar inside Sidebar with Close Button on Mobile */}
             <div className="title border-b-1 flex items-center justify-between">
                 <Logo textcolor="white" logowidth={55} />
@@ -58,14 +58,14 @@ const Sidebar = ({ onClose }: SidebarProps) => {
                 )}
             </div>
 
-            <div className="tabs flex flex-col gap-7 pt-7 text-xl lg:gap-10 lg:pt-10 lg:text-2xl">
+            <div className="tabs flex flex-col gap-10 pt-10 text-2xl">
                 {tabs.map((ele) => (
                     <div key={ele.labelKey} className={ele.labelKey.split(".")[1]}>
                         <NavLink
                             to={ele.link}
                             onClick={onClose} // Closes off-canvas drawer on item click
                             className={({ isActive }: { isActive: boolean }): string =>
-                                `flex flex-row gap-3 hover:text-electric-cyan lg:gap-5 ${
+                                `flex flex-row gap-5 hover:text-electric-cyan ${
                                     isActive ? "text-electric-cyan" : "text-my-white"
                                 }`
                             }
@@ -80,7 +80,7 @@ const Sidebar = ({ onClose }: SidebarProps) => {
             <div className="logout text-xl border-t border-white/20 mt-auto pb-4">
                 <button
                     type="button"
-                    className="flex flex-row items-center gap-3 pt-4 hover:text-electric-cyan w-full text-left lg:gap-5"
+                    className="flex flex-row items-center gap-5 pt-5 hover:text-electric-cyan w-full text-left"
                     onClick={handleLogout}
                 >
                     <i className="fa-solid fa-arrow-right-from-bracket"></i>

@@ -297,8 +297,8 @@ const UserProfile = () => {
   }
 
   return (
-    <section className="flex w-full min-w-0 flex-col items-center gap-4 p-3 sm:flex-row sm:items-start sm:gap-8 sm:p-5 md:p-7">
-      <div className="flex w-28 shrink-0 justify-center sm:w-36">
+    <section className="flex w-full min-w-0 flex-col items-center gap-6 p-4 sm:flex-row sm:items-start sm:gap-10 sm:p-8 md:p-10">
+      <div className="flex w-32 shrink-0 justify-center sm:w-40">
         <img src={profile} width={155} alt="Profile" className="max-w-full" />
       </div>
 

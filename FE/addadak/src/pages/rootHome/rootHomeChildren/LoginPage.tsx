@@ -78,7 +78,7 @@ const Login = () => {
     return (
 
 
-        <section className='flex h-full w-full flex-col items-center justify-center gap-4 overflow-hidden bg-black/10 px-4 py-4 sm:gap-6 sm:px-6 sm:py-6'>
+        <section className='w-full items-center justify-center bg-black/10 px-4 sm:px-6 flex flex-col min-h-[calc(100vh-106px)] py-8 sm:py-12 gap-6 sm:gap-8 md:gap-10'>
             <div className="texts w-full max-w-sm sm:max-w-md">
                 <h2 className='text-center font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight'>
                     {t("auth.loginTitle")}
@@ -87,10 +87,10 @@ const Login = () => {
 
             <form
                 method="post"
-                className="mx-auto flex w-full max-w-sm flex-col gap-4 rounded-2xl bg-secondary-purple px-5 py-5 shadow-xl transition-all duration-300 sm:max-w-md sm:gap-5 sm:px-8 sm:py-6"
+                className="flex w-full max-w-sm sm:max-w-md flex-col gap-6 sm:gap-8 bg-secondary-purple rounded-2xl px-5 sm:px-8 md:px-10 py-6 sm:py-8 md:py-10 shadow-xl mx-auto transition-all duration-300"
                 onSubmit={handleSubmit(gotoProfile)}
             >
-                <div className="rows flex flex-col justify-around gap-3 sm:gap-4">
+                <div className="rows flex flex-col justify-around gap-4 sm:gap-5">
                     {fields.map((ele: any, index: number) => {
                         return (
                             <div key={index} className={`${ele.class} flex flex-col gap-1.5 sm:gap-2`}>
