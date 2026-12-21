@@ -3,9 +3,9 @@ const axios =require("axios");
 const metricSchema=require("../model/metricsModel")
 
 const python_endpoints={
-    Electricity: 'https://tokamamdouhmoustafa.pythonanywhere.com/predict/Electricity',
-    Water: 'https://tokamamdouhmoustafa.pythonanywhere.com/predict/Water',
-    Gas: 'https://tokamamdouhmoustafa.pythonanywhere.com/predict/Gas'
+    Electricity: 'https://addadak-prediction-model.onrender.com/predict/Electricity',
+    Water: 'https://addadak-prediction-model.onrender.com/predict/Water',
+    Gas: 'https://addadak-prediction-model.onrender.com/predict/Gas'
 }
 
 const predictNextMonth=async(req,res,next)=>{
